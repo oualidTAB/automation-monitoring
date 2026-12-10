@@ -1,0 +1,9 @@
+Grafiekenmodule in de Flask-server
+
+De grafieken worden gemaakt met Matplotlib in app.py. De functie chart(hostname, metric) is gekoppeld aan de route /charts/<hostname>/<metric>.png.
+
+De route is alleen beschikbaar voor ingelogde gebruikers. De functie haalt maximaal 60 meetpunten op via monitoring.database.get_chart_measurements(). Voor metric 'usage' toont de grafiek CPU- en geheugengebruik. Voor metric 'disk' toont de grafiek schijfgebruik. De afbeelding wordt als PNG teruggestuurd en niet gecachet.
+
+Het dashboard ververst de grafiekafbeeldingen iedere vijf seconden. Nieuwe meetpunten verschijnen nadat een agent een nieuwe meting heeft verzonden. De grafieken zijn dus automatisch bijgewerkt, maar de metingen zelf blijven afhankelijk van het ingestelde agent-interval.
+
+De functie get_chart_measurements(hostname, limit=60) in monitoring.database haalt de nieuwste meetpunten uit SQLite op en zet ze in chronologische volgorde terug.

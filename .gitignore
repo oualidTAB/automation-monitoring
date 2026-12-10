@@ -1,0 +1,14 @@
+.env
+*.db
+*.sqlite
+*.sqlite3
+certs/server.key
+certs/server.crt
+__pycache__/
+*.pyc
+*.log
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/

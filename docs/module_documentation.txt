@@ -1,0 +1,27 @@
+Automation Monitoring - documentatie eigen modules
+
+Module: monitoring.security
+Doel: alle authenticatie- en beveiligingsfuncties bij elkaar houden.
+Functies:
+- create_signature(timestamp, nonce, body, token=None): maakt een HMAC-SHA256-handtekening.
+- verify_agent_request(): controleert token, timestamp, nonce en handtekening van agentrequests.
+- login_required(function): beschermt dashboardroutes voor ingelogde gebruikers.
+- admin_required(function): beschermt gebruikersbeheer voor admins.
+- create_user(username, password, role='viewer'): maakt een gebruiker met een gehashte passwordwaarde.
+- authenticate_user(username, password): controleert de inloggegevens.
+
+Module: monitoring.database
+Doel: alle SQLite-functionaliteit bij elkaar houden.
+Functies:
+- get_db(): opent een databaseverbinding.
+- init_db(): maakt de tabellen en indexen aan.
+- add_measurement(data, received_at): slaat een meting op.
+- get_agent_measurements(): haalt de laatste tien metingen per agent op.
+- register_nonce(nonce, timestamp): voorkomt dat een requestnonce opnieuw gebruikt wordt.
+
+De modules en functies bevatten Python-docstrings. De bestanden security_pydoc.txt en database_pydoc.txt bevatten de gegenereerde documentatievorm voor inlevering. Op een machine waarop requirements.txt is geïnstalleerd kan de officiële pydoc-uitvoer worden gemaakt met:
+python -m pydoc monitoring.security > docs/security_pydoc.txt
+python -m pydoc monitoring.database > docs/database_pydoc.txt
+
+Grafieken:
+De Flask-route chart(hostname, metric) maakt grafieken met Matplotlib op basis van databasegegevens. De databasefunctie get_chart_measurements(hostname, limit=60) levert de meest recente meetpunten chronologisch aan. De route vereist een ingelogde gebruiker.

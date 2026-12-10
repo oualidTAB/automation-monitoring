@@ -1,0 +1,31 @@
+Help on module monitoring.database in monitoring:
+
+NAME
+    monitoring.database - Beheert de SQLite-database en opgeslagen systeemmetingen.
+
+FUNCTIONS
+    add_measurement(data, received_at)
+        Slaat een gevalideerde agentmeting op.
+
+    get_agent_measurements()
+        Geeft per host de tien nieuwste metingen en het totaal terug.
+
+    get_chart_measurements(hostname, limit=60)
+        Geeft de nieuwste meetpunten voor grafieken chronologisch terug.
+
+    get_db()
+        Opent een SQLite-verbinding met dictionary-achtige rijen.
+
+    init_db()
+        Maakt de tabellen en indexen aan als deze nog niet bestaan.
+
+    register_nonce(nonce, timestamp)
+        Registreert een nonce eenmalig om hergebruik van requests te blokkeren.
+
+DATA
+    DB_FILE = PosixPath('/data/monitoring.db')
+
+FILE
+    /mnt/data/am_work/automation_monitoring/monitoring/database.py
+
+

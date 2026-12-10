@@ -1,0 +1,19 @@
+services:
+  monitoring:
+    build: .
+    container_name: automation-monitoring
+    ports:
+      - "8080:5000"
+    environment:
+      MONITOR_API_TOKEN: "${MONITOR_API_TOKEN:-supercooletoken}"
+      MONITOR_DB_FILE: /data/monitoring.db
+      FLASK_SECRET_KEY: "${FLASK_SECRET_KEY}"
+      ADMIN_USERNAME: "${ADMIN_USERNAME:-admin}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD}"
+    volumes:
+      - monitoring_data:/data
+      - ./certs:/certs:ro
+    restart: unless-stopped
+
+volumes:
+  monitoring_data:

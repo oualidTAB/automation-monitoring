@@ -1,0 +1,26 @@
+Help on module monitoring.security
+
+NAME
+    monitoring.security - Authenticatie en cryptografische controle voor agents en dashboardgebruikers.
+
+FUNCTIONS
+    create_signature(timestamp, nonce, body, token=None)
+        Maakt een HMAC-SHA256-handtekening over tijdstempel, nonce en requestbody.
+
+    verify_agent_request()
+        Controleert token, HMAC-handtekening, tijdvenster en eenmalige nonce.
+
+    login_required(function)
+        Beperkt een dashboardroute tot ingelogde gebruikers.
+
+    admin_required(function)
+        Beperkt een route tot ingelogde beheerders.
+
+    create_user(username, password, role='viewer')
+        Maakt een gebruiker aan met een veilige Werkzeug-wachtwoordhash.
+
+    authenticate_user(username, password)
+        Controleert een wachtwoord en geeft het account terug bij succes.
+
+DESCRIPTION
+    De module groepeert beveiligingsfuncties. Agentrequests worden ondertekend met HMAC-SHA256. De server controleert de gedeelde token, timestamp, nonce en handtekening. De nonce wordt opgeslagen om hergebruik te blokkeren. Gebruikerswachtwoorden worden gehasht opgeslagen.
